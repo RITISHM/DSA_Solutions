@@ -17,7 +17,7 @@ class Solution {
         Arrays.fill(dist, Integer.MAX_VALUE);
         dist[k] = 0;
         dist[0] = 0;
-        PriorityQueue<int[]> pq = new PriorityQueue<>((a, b) -> a[0] - b[0]);
+        PriorityQueue<int[]> pq = new PriorityQueue<>((a, b) -> a[1] - b[1]);
         pq.add(new int[] {k, 0});
 
         while(!pq.isEmpty()){
