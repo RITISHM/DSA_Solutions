@@ -19,13 +19,13 @@ class Solution {
         dist[0] = 0;
         PriorityQueue<int[]> pq = new PriorityQueue<>((a, b) -> a[1] - b[1]);
         pq.add(new int[] {k, 0});
-
+        boolean[] visited = new boolean[n+1];
         while(!pq.isEmpty()){
             int[] node = pq.poll();
             int u = node[0];
             int weight = node[1];
-            if (dist[u] < weight) continue;
-
+            if (dist[u] < weight || visited[u]) continue;
+            visited[u] = true;
             for(int[] i : adj.get(u)){
                 int v = i[0];
                 int nextWeight = i[1]+weight;
