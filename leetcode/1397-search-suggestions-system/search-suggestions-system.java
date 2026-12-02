@@ -1,63 +1,48 @@
 class Solution {
-    class Trie{
-        Trie[] children;
-        boolean eow;
+    class Trie {
+        private List<String> suggest = new ArrayList<>(3);
+        private Trie[] children = new Trie[26];
 
-        public Trie(){
-            children = new Trie[26];
-        }
+        public void add(String word) {
+            var current = this;
 
-        public void insert(String word){
-            Trie curr = this;
-            for(char c : word.toCharArray()){
-                int idx = c - 'a';
-                if (curr.children[idx] == null) curr.children[idx] = new Trie();
-                curr = curr.children[idx];
-            }
-            curr.eow = true;
-        }
+            for (int i = 0; i < word.length(); i++) {
+                var idx = word.charAt(i) - 'a';
 
-        public void suggest(String key, List<List<String>> res){
-            Trie curr = this;
-            String currStr= "";
-            boolean found = true;
-            for(char c : key.toCharArray()){
-                List<String> item = new ArrayList<>();
-                currStr += c;
-                if(found){
-                    int idx = c - 'a';
-                    if (curr.children[idx] == null) found = false ;
+                if (current.children[idx] == null)
+                    current.children[idx] = new Trie();
 
-                    else{
-                        curr = curr.children[idx];
-                        curr.suggestThree(currStr, item);
-                    }
-                }
-                res.add(item);
+                current = current.children[idx];
+
+                // assumes insertions in order & no duplicate words
+                if (current.suggest.size() < 3)
+                    current.suggest.add(word);
             }
         }
 
-        public void suggestThree(String currStr, List<String> res){
-            if(this.eow) res.add(currStr);
+        public List<List<String>> suggest(String word) {
+            var result = new ArrayList<List<String>>();
+            var current = this;
 
-            for (int i = 0; i < 26 && res.size() < 3; i++){
-                Trie child = this.children[i];
-                char c =(char) (i +'a');
-                if(child == null) continue;
-                child.suggestThree(currStr+c, res);
+            for (int i = 0; i < word.length(); i++) {
+                if (current != null)
+                    current = current.children[word.charAt(i) - 'a'];
+
+                result.add(current == null ? List.of() : current.suggest);
             }
 
+            return result;
         }
-    } 
+    }
+
 
     public List<List<String>> suggestedProducts(String[] products, String searchWord) {
-        Trie trie = new Trie();
+        var trie = new Trie();
         Arrays.sort(products);
-        for (String s : products) trie.insert(s);
 
-        List<List<String>> res = new ArrayList<>();
+        for (var p : products)
+            trie.add(p);
 
-        trie.suggest(searchWord, res);
-        return res;
+        return trie.suggest(searchWord);        
     }
 }
