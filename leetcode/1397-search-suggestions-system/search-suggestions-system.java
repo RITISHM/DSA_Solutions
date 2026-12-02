@@ -17,16 +17,24 @@ class Solution {
             curr.eow = true;
         }
 
-        public void suggest(String key, List<String> res){
+        public void suggest(String key, List<List<String>> res){
             Trie curr = this;
-
+            String currStr= "";
+            boolean found = true;
             for(char c : key.toCharArray()){
-                int idx = c - 'a';
-                if (curr.children[idx] == null) return;
-                curr = curr.children[idx];
-            }
+                List<String> item = new ArrayList<>();
+                currStr += c;
+                if(found){
+                    int idx = c - 'a';
+                    if (curr.children[idx] == null) found = false ;
 
-            curr.suggestThree(key, res);
+                    else{
+                        curr = curr.children[idx];
+                        curr.suggestThree(currStr, item);
+                    }
+                }
+                res.add(item);
+            }
         }
 
         public void suggestThree(String currStr, List<String> res){
@@ -49,12 +57,7 @@ class Solution {
 
         List<List<String>> res = new ArrayList<>();
 
-        for (int i = 1; i <= searchWord.length(); i++){
-            List<String> item = new ArrayList<>();
-            String key = searchWord.substring(0,i);
-            trie.suggest(key, item);
-            res.add(item);
-        }
+        trie.suggest(searchWord, res);
         return res;
     }
 }
