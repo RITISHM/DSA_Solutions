@@ -11,12 +11,12 @@ class Solution {
             int currRow = curr[0];
             int currCol = curr[1];
             canThrow[currRow][currCol][ocean] = true;
-            visited[currRow][currCol] = true;
             for(int[] dir : dirs){
                 int nRow = currRow + dir[0];
                 int nCol = currCol + dir[1];
                 if(nRow < 0 || nRow >= rows || nCol < 0 || nCol >= cols || visited[nRow][nCol] || heights[currRow][currCol] > heights[nRow][nCol]) continue;
 
+                visited[nRow][nCol] = true;
                 q.add(new int[]{nRow, nCol});
             } 
             
