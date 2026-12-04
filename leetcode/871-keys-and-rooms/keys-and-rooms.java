@@ -11,20 +11,10 @@ class Solution {
         return false;
     }
     public boolean canVisitAllRooms(List<List<Integer>> rooms) {
-        int nodes = rooms.size();
 
-        List<List<Integer>> adjList = new ArrayList<>();
-        for(int i = 0; i < nodes; i++){
-            adjList.add(new ArrayList<>());
-            for(int j : rooms.get(i)){
-                if(i == j) continue;
-                adjList.get(i).add(j);
-            }
-        }
+        boolean[] visited = new boolean[rooms.size()];
 
-        boolean[] visited = new boolean[nodes];
-
-        if(dfs(0, adjList, visited)) return false;
+        if(dfs(0, rooms, visited)) return false;
 
         for(boolean i : visited){
             if (!i) return false;
