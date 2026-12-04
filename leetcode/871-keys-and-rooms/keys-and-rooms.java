@@ -17,6 +17,7 @@ class Solution {
         for(int i = 0; i < nodes; i++){
             adjList.add(new ArrayList<>());
             for(int j : rooms.get(i)){
+                if(i == j) continue;
                 adjList.get(i).add(j);
             }
         }
