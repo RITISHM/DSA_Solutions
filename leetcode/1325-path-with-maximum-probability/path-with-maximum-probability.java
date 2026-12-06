@@ -36,6 +36,7 @@ class Solution {
             Node curr = pq.poll();
             int v = curr.node;
             double wt = curr.wt;
+            if(curr.node == end_node) return curr.wt;
             if (visited[v])
                 continue;
             visited[v] = true;
