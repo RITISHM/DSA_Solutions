@@ -9,15 +9,15 @@ class Solution {
         return ans ;
     }
     public boolean isHappy(int n) {
-        HashSet<Integer> set=new HashSet();
-        while (!set.contains(n)){
-            if (n==1){
-                return true;
-            }
-            set.add(n);
-            n=calculate(n);
-            
+        int fast = n;
+        int slow = n;
+        do{
+            fast = calculate(calculate(fast));
+            slow = calculate(slow);
+            if(fast == 1) return true;
+
         }
+        while(fast != slow);
         return false;
     }
 }
