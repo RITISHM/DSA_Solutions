@@ -1,27 +1,28 @@
 class Solution {
     public int[] relativeSortArray(int[] arr1, int[] arr2) {
-        HashMap<Integer, Integer> map = new HashMap<>();
-        Set<Integer> set = new TreeSet<>();
-        for(int i = 0; i < arr1.length; i++){
-            map.put(arr1[i], map.getOrDefault(arr1[i], 0)+1);
-            set.add(arr1[i]);
+        int[] freq = new int [1000+1];
+        
+        for(int i : arr1){
+            freq[i]++;
         }
         int j =0;
-
-        for(int i = 0; i < arr2.length; i++){
-            int curr = arr2[i];
-            int freq = map.get(curr);
-            for(int k = 0; k < freq; k++){
-                arr1[j++] = curr;
-            }
-            map.remove(curr);
-            set.remove(curr);
+        for(int i : arr2){
+            int times = freq[i];
+            while(times > 0){
+                arr1[j++] = i;
+                times--;
+            } 
+            freq[i] = 0;
         }
 
-        for(int i : set){
-            int freq = map.get(i);
-             for(int k = 0; k < freq; k++){
-                arr1[j++] = i;
+        for(int i = 0; i <= 1000; i++){
+            if(freq[i] !=0){
+                int times = freq[i];
+                while(times > 0){
+                    arr1[j++] = i;
+                    times--;
+                } 
+                freq[i] = 0;
             }
         }
         return arr1;
