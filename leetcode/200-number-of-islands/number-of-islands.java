@@ -1,50 +1,65 @@
 class Solution {
+    int[] ultimateParent(int[] i, int[][][] parent){
+        int row = i[0];
+        int col = i[1];
+        if(parent[row][col][0] == row && parent[row][col][1] == col) return new int[] {row, col};
+        parent[row][col] = ultimateParent(parent[row][col], parent);
+        return parent[row][col];
+    }
 
-    public void bfs(int row, int col, char [][] grid){
-        int[][] dirs = {{0, 1}, {1,0}, {-1, 0}, {0, -1}};
-        grid[row][col] = '0';
+    void union(int[] a, int[] b, int [][][]parent, int[][] rank){
+        int[] parentA = ultimateParent(a, parent);
+        int[] parentB = ultimateParent(b, parent);
 
-        Queue <int []> queue = new LinkedList <>();
-        queue.offer(new int []{row, col});
-        while(!queue.isEmpty()) {
-
-            int size = queue.size();
-            for (int i = 0; i < size; i++){
-                int [] node = queue.poll();
-                int currRow = node[0];
-                int currCol = node[1];
-
-                for (int[] dir : dirs){
-                    int nextRow = dir [0] + currRow;
-                    int nextCol = dir [1] + currCol;
-                    if (nextRow >= 0 && nextRow < grid.length && 
-                        nextCol >= 0 && nextCol < grid[0].length &&
-                        grid[nextRow][nextCol] == '1'){
-
-                        grid[nextRow][nextCol] ='0';
-                        queue.offer(new int []{nextRow, nextCol});
-
-                    }
-                }
-            }
+        if(Arrays.equals(parentA, parentB)) return;
+        if(rank[parentA[0]][parentA[1]] >= rank[parentB[0]][parentB[1]]){
+            rank[parentA[0]][parentA[1]] += rank[parentB[0]][parentB[1]];
+            rank[parentB[0]][parentB[1]] = 0;
+            parent[parentB[0]][parentB[1]] = new int[] {parentA[0], parentA[1]};
+        }
+        else{
+            rank[parentB[0]][parentB[1]] += rank[parentA[0]][parentA[1]];
+            rank[parentA[0]][parentA[1]] = 0;
+            parent[parentA[0]][parentA[1]] = new int[] {parentB[0], parentB[1]};
         }
     }
 
     public int numIslands(char[][] grid) {
-        int numIsland = 0;
-        int rows = grid.length;
-        int cols = grid[0].length;
+        int n = grid.length;
+        int m = grid[0].length;
+        int[][] rank = new int[n][m];
+        for(int[] i: rank)
+        Arrays.fill(i, 1);
+        int [][][] parent = new int[n][m][2];
 
-        for (int row = 0; row < rows; row++){
-            for (int col = 0; col < cols; col++){
-                if (grid[row][col] == '1'){
-                    bfs(row, col, grid);
-                    numIsland++;
+        for(int i = 0; i < n; i++){
+            for(int j = 0; j < m; j++){
+                if(grid[i][j] == '0') rank[i][j] = 0;
+                parent[i][j] = new int[] {i, j};
+            }
+        }
 
+        int[][] dirs = {{1, 0},{0,1}, {-1, 0}, {0, -1}};
+
+        for(int i = 0; i < n; i++){
+            for(int j = 0; j < m; j++){
+                if(grid[i][j] == '1'){
+                    for(int[] dir : dirs){
+                        int nr = i + dir[0];
+                        int nc = j + dir[1];
+                        if(nr < 0 || nr >= n || nc < 0|| nc >= m || grid[nr][nc] == '0') continue;
+                        union(new int[]{i,j}, new int[]{nr, nc}, parent, rank);
+                    }
                 }
             }
         }
 
-        return numIsland;
+        int res = 0;
+        for(int i = 0; i < n; i++){
+            for(int j = 0; j < m; j++){
+                if(rank[i][j] > 0) res++;
+            }
+        }
+        return res;
     }
 }
