@@ -28,9 +28,7 @@ class Solution {
     }
     public int minCostConnectPoints(int[][] points) {
         int n = points.length;
-  
-        PriorityQueue<int[]> pq = new PriorityQueue<>((a, b) -> a[2] - b[2]);
-        
+        List<int[]> edges = new ArrayList<>();
         int parent[] = new int[n];
         int size[] = new  int[n];
 
@@ -38,20 +36,25 @@ class Solution {
             for(int j = i; j < n; j++){
                 if(i == j) continue;
                 int dist = manhattanDist(points[i],points[j]);
-                pq.add(new int[] {i, j, dist});
+                edges.add(new int[] {i, j, dist});
             }
+
             parent[i] = i;
             size[i] = 1;
         }
+
+        edges.sort((a, b) -> a[2] - b[2]);
         int sum = 0;
-        while(!pq.isEmpty()){
-            int[] edge = pq.poll();
+        int vis = 0;
+        for(int edge[] : edges){
             int a = edge[0];
             int b = edge[1];
             int wt = edge[2];
             if(union(a, b, parent, size)){
                 sum += wt;
+                vis++;
             }
+            if(vis == n -1) break;
         }
 
         
