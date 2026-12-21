@@ -41,7 +41,7 @@ class Solution {
         int res = 0;
         
         for(int i = 0; i < n; i++){
-            if(parent[i] == i) res++;
+            if(size[i] > 0) res++;
         }
 
         return res-1;
